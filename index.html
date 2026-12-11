@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wana cat · AI Create badge</title>
+<meta name="claude:search" content="Animated prototype of a black cat button in a phone app dock. The cat pops in, then a small badge swaps between AI and Create. Switch the badge colour, position and swap style, then replay the motion, with a 3x close-up beside the phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0D0C;--ink:#fff;--mut:#A79DA0;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,"PingFang SC",system-ui,sans-serif;overflow-x:clip}
+main{display:flex;gap:40px;padding:24px;max-width:1240px;margin:0 auto;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.phone{width:calc(402px*var(--s,1));height:calc(874px*var(--s,1));border-radius:calc(48px*var(--s,1));overflow:hidden;position:sticky;top:24px;flex:none;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6)}
+.phone .scene{transform:scale(var(--s,1));transform-origin:0 0}
+.scene{position:absolute;left:0;top:0;width:402px;height:874px;background:url(screen.jpg) 0 0/402px 874px no-repeat}
+aside{flex:1 1 360px;max-width:520px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:32px;line-height:1.1;margin:8px 0 0;font-weight:600}
+.sub{margin:0;color:var(--mut)}
+.zoom{position:relative;height:300px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line)}
+.zoom .scene{transform:scale(3);transform-origin:354px 812px;left:calc(100% - 498px);top:calc(150px - 812px)}
+.zoom span.tag{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mut)}
+.grp h2{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 14px/20px Poppins,sans-serif;color:#fff;background:transparent;border:1px solid #423F3F;border-radius:16px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.seg button:focus-visible,#replay:focus-visible{outline:2px solid #9FDCCE;outline-offset:2px}
+.seg i{font-style:normal;font-size:11px;font-weight:500;padding:0 6px;border-radius:6px;background:#9FDCCE;color:#000;line-height:18px}
+.sw{width:14px;height:14px;border-radius:7px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+#replay{font:600 15px/21px Poppins,sans-serif;height:44px;border:0;border-radius:16px;background:#fff;color:#000;padding:0 20px;cursor:pointer;align-self:flex-start}
+.spec{margin:0;padding:16px;border-radius:16px;background:#141414;font-size:13px;line-height:1.6;color:#C7BCBE}
+.spec b{color:#fff;font-weight:600}
+.spec summary{cursor:pointer;color:#fff;font:600 14px/20px Poppins,sans-serif;min-height:20px;list-style:none;display:flex;justify-content:space-between}
+.spec summary::-webkit-details-marker{display:none}
+.spec summary::after{content:"Show";color:var(--mut);font-weight:500}
+.spec[open] summary::after{content:"Hide"}
+.spec summary:focus-visible{outline:2px solid #9FDCCE;outline-offset:4px;border-radius:4px}
+.spec p{margin:10px 0 0}
+
+/* --- the button --- */
+.btn{position:absolute;left:322px;top:788px;width:64px;height:64px}
+.cat{position:absolute;left:0;top:0;width:64px;height:64px;transform-origin:50% 100%;opacity:0;transform:translateY(30px) scale(.5)}
+.in .cat{animation:pop .6s cubic-bezier(.34,1.56,.64,1) .15s forwards,breathe 3.2s ease-in-out .9s infinite}
+@keyframes pop{0%{opacity:0;transform:translateY(30px) scale(.5)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{transform:none}50%{transform:translateY(-.6px) scale(1.02,1.025)}}
+.badge{position:absolute;perspective:120px;opacity:0;transform:scale(0)}
+.in .badge{animation:bpop .34s cubic-bezier(.34,1.56,.64,1) .7s forwards}
+@keyframes bpop{to{opacity:1;transform:none}}
+.chip{position:relative;height:16px;border-radius:8px;overflow:hidden;transition:width var(--d,260ms) var(--e,ease),transform calc(var(--d,260ms)*.5) ease-in;font:600 10px/16px Poppins,sans-serif;white-space:nowrap}
+.chip.turn{transform:rotateX(90deg)}
+.chip.back{transition:width 0s,transform calc(var(--d,260ms)*.6) ease-out}
+.w{position:absolute;left:6px;top:0;transition:transform var(--d,260ms) var(--e,ease),opacity calc(var(--d,260ms)*.8)}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:10px;font-size:14px}
+.rng output{font-weight:600;font-variant-numeric:tabular-nums}
+.rng input{grid-column:1/-1;width:100%;height:28px;accent-color:#9FDCCE}
+.edge .w{left:5px;top:-1px}
+.p-tr .badge{right:7px;top:9px;transform-origin:100% 50%}
+.p-tl .badge{left:9px;top:8px;transform-origin:0 50%}
+.p-bl .badge{left:9px;top:47px;transform-origin:0 50%}
+.p-bc .badge{left:32px;top:49px;translate:-50% 0;transform-origin:50% 50%}
+.white .chip{background:rgba(255,255,255,.92);color:#000;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.grey .chip{background:rgba(32,36,48,.6);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mint .chip{background:linear-gradient(90deg,#FEDE66,#9FDCCE);color:#000}
+.lime .chip{background:#C0F000;color:#000}
+.edge .chip{border:1px solid transparent;background:linear-gradient(#141414,#141414) padding-box,linear-gradient(90deg,#C0F000,#9FDCCE,#FEDE66) border-box;color:#fff}
+#m{position:absolute;visibility:hidden;font:600 10px/16px Poppins,sans-serif;white-space:nowrap}
+@media(max-width:600px){main{padding:16px;gap:24px}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.in .cat,.in .badge{animation:none;opacity:1;transform:none}.chip,.w{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="phone" id="phone"><div class="scene" id="s1"></div></div>
+  <aside>
+    <div>
+      <h1>Wana cat · AI Create</h1>
+      <p class="sub">The cat pops in, then the badge swaps AI ⇄ Create. Change the badge and replay.</p>
+    </div>
+    <div class="zoom"><span class="tag">3× close-up</span><div class="scene" id="s2"></div></div>
+    <button id="replay" type="button">↻ Replay</button>
+    <div class="grp"><h2>Colour</h2><div class="seg" id="col"></div></div>
+    <div class="grp"><h2>Position</h2><div class="seg" id="pos"></div></div>
+    <div class="grp"><h2>Swap</h2><div class="seg" id="swp"></div></div>
+    <div class="grp"><h2>Timing presets</h2><div class="seg" id="pre"></div></div>
+    <div class="grp"><h2>Timing</h2>
+      <label class="rng">Hold each word <output id="o-hold"></output><input type="range" id="hold" min="600" max="5000" step="100"></label>
+      <label class="rng">Swap duration <output id="o-dur"></output><input type="range" id="dur" min="120" max="1000" step="20"></label>
+      <label class="rng">Cycles (AI → Create → AI) <output id="o-cyc"></output><input type="range" id="cyc" min="1" max="7" step="1"></label>
+    </div>
+    <div class="grp"><h2>Easing</h2><div class="seg" id="ease"></div></div>
+    <details class="spec"><summary>Spec</summary><p id="spec"></p></details>
+  </aside>
+</main>
+<span id="m"></span>
+<script>
+{
+const COLS=[['mint','Create gradient','linear-gradient(90deg,#FEDE66,#9FDCCE)',1],['white','White','#fff'],['grey','Grey glass','rgba(32,36,48,.9)'],['lime','Lime','#C0F000'],['edge','Glass + AI edge','linear-gradient(90deg,#C0F000,#9FDCCE,#FEDE66)']];
+const POS=[['tr','Top right',1],['tl','Top left'],['bl','Bottom left'],['bc','Bottom centre']];
+const SWP=[['slide','Slide up',1],['flip','Flip']];
+const ANCH={tr:'right 7, top 9 — Create grows left over the head',tl:'left 9, top 8 — Create grows right',bl:'left 9, top 47 — Create grows right',bc:'centred, top 49 — grows both ways'};
+const EASE=[['smooth','Smooth','cubic-bezier(.2,.8,.2,1)',1],['spring','Spring','cubic-bezier(.34,1.56,.64,1)'],['gentle','Gentle','cubic-bezier(.45,0,.55,1)'],['linear','Linear','linear']];
+const PRE=[['snappy','Snappy',{hold:1200,dur:200,cyc:3,ease:'spring'}],['default','Default',{hold:1800,dur:260,cyc:3,ease:'smooth'}],['calm','Calm',{hold:3000,dur:480,cyc:3,ease:'gentle'}],['ambient','Slow loop',{hold:4000,dur:700,cyc:7,ease:'gentle'}]];
+const st={col:'mint',pos:'tr',swp:'slide',hold:1800,dur:260,cyc:3,ease:'smooth'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wana-badge')||'{}'))}catch(e){}
+const scenes=[document.getElementById('s1'),document.getElementById('s2')];
+scenes.forEach(s=>s.innerHTML='<div class="btn"><img class="cat" src="cat.png" alt="Wana cat"><div class="badge"><div class="chip"></div></div></div>');
+const btns=[...document.querySelectorAll('.btn')];
+const meas=document.getElementById('m');
+const wOf=t=>{meas.textContent=t;return Math.ceil(meas.getBoundingClientRect().width)+12+(st.col==='edge'?0:0)};
+let timers=[],word='AI';
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+
+function setWord(t,animate){
+  word=t;
+  btns.forEach(b=>{
+    const chip=b.querySelector('.chip');
+    const old=chip.querySelector('.w');
+    const n=document.createElement('span');n.className='w';n.textContent=t;
+    if(!animate||st.swp==='flip'){chip.textContent='';chip.appendChild(n);chip.style.width=wOf(t)+'px';return}
+    n.style.transform='translateY(100%)';n.style.opacity='0';chip.appendChild(n);
+    chip.style.width=wOf(t)+'px';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(old){old.style.transform='translateY(-100%)';old.style.opacity='0';setTimeout(()=>old.remove(),st.dur+40)}
+      n.style.transform='';n.style.opacity='';
+    }));
+  });
+}
+function swap(t){
+  if(st.swp==='slide'){setWord(t,true);return}
+  btns.forEach(b=>{const c=b.querySelector('.chip');c.classList.remove('back');c.classList.add('turn')});
+  setTimeout(()=>{
+    btns.forEach(b=>{const c=b.querySelector('.chip');c.classList.add('back')});
+    setWord(t,false);
+    requestAnimationFrame(()=>btns.forEach(b=>b.querySelector('.chip').classList.remove('turn')));
+  },st.dur*.5);
+}
+function vars(){
+  document.body.style.setProperty('--d',st.dur+'ms');
+  document.body.style.setProperty('--e',EASE.find(x=>x[0]===st.ease)[2]);
+}
+function play(){
+  timers.forEach(clearTimeout);timers=[];
+  btns.forEach(b=>{b.className='btn p-'+st.pos+' '+st.col;b.querySelector('.chip').classList.remove('turn','back')});
+  setWord('AI',false);
+  void document.body.offsetWidth;
+  btns.forEach(b=>b.classList.add('in'));
+  vars();
+  const total=st.cyc>6?Infinity:st.cyc*2;
+  let n=0;
+  const next=()=>{if(n>=total)return;swap(n%2?'AI':'Create');n++;later(next,st.hold+st.dur)};
+  later(next,1040+st.hold);
+}
+const save=()=>{try{localStorage.setItem('wana-badge',JSON.stringify(st))}catch(err){}};
+function seg(id,list,key){
+  const el=document.getElementById(id);
+  el.innerHTML=list.map(it=>{
+    const [v,l]=it;
+    const swatch=key==='col'?`<span class="sw" style="background:${it[2]}"></span>`:'';
+    const pick=it.includes(1)?'<i>Pick</i>':'';
+    return `<button type="button" data-v="${v}">${swatch}${l}${pick}</button>`}).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(key==='pre')Object.assign(st,PRE.find(x=>x[0]===b.dataset.v)[2]);else st[key]=b.dataset.v;
+    save();sync();play();});
+}
+const fmt={hold:v=>(v/1000).toFixed(1)+' s',dur:v=>v+' ms',cyc:v=>v>6?'Loop':v+''};
+function sync(){
+  for(const [id,key] of [['col','col'],['pos','pos'],['swp','swp'],['ease','ease']])
+    document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',st[key]===b.dataset.v));
+  document.querySelectorAll('#pre button').forEach(b=>{const p=PRE.find(x=>x[0]===b.dataset.v)[2];
+    b.setAttribute('aria-pressed',Object.keys(p).every(k=>st[k]===p[k]))});
+  for(const k of ['hold','dur','cyc']){document.getElementById(k).value=st[k];document.getElementById('o-'+k).textContent=fmt[k](st[k])}
+  spec();
+}
+function spec(){
+  const c=COLS.find(x=>x[0]===st.col)[1], e=EASE.find(x=>x[0]===st.ease);
+  const d=st.dur, rest=st.cyc>6?'loops until the user taps':st.cyc+' cycles, then rests on AI';
+  document.getElementById('spec').innerHTML=
+  `<b>Badge</b> 16 h · radius 8 · padding 0 6 · Poppins SemiBold 10/16 · ${c}<br>`+
+  `<b>Position</b> ${ANCH[st.pos]}<br>`+
+  `<b>Enter</b> cat springs up 600 ms (scale 0.5→1, rises 30 px) · badge pops 340 ms at 0.7 s<br>`+
+  `<b>Swap</b> ${st.swp==='slide'?`text slides up ${d} ms while the width eases`:`rotateX 90° ${Math.round(d*.5)} ms in, swap, ${Math.round(d*.6)} ms out`} · easing ${e[1]} (${e[2]})<br>`+
+  `<b>Rhythm</b> each word holds ${fmt.hold(st.hold)} · ${rest}<br>`+
+  `<b>Idle</b> cat breathes 3.2 s loop (scale 1.02)`;
+}
+seg('col',COLS,'col');seg('pos',POS,'pos');seg('swp',SWP,'swp');seg('pre',PRE,'pre');seg('ease',EASE,'ease');
+for(const k of ['hold','dur','cyc']){const r=document.getElementById(k);
+  r.addEventListener('input',()=>{st[k]=+r.value;sync()});
+  r.addEventListener('change',()=>{save();play()});}
+sync();
+const phone=document.getElementById('phone');
+const fit=()=>{const s=Math.min(1,(innerHeight-48)/874,(innerWidth-32)/402);phone.style.setProperty('--s',Math.max(.5,s).toFixed(3))};
+const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
+document.getElementById('replay').addEventListener('click',play);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(play);
+}
+</script>
+</body>
+</html>
